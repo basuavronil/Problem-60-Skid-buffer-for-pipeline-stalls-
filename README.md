@@ -31,7 +31,7 @@ A combinational ready signal can chain delays across multiple stages inside a si
 
 # Pipelining the `ready` Signal & Skid Buffer Placement
 
-## 1. Why We Pipeline `ready` (Making It Sequential)
+## 1. Why We Pipeline `ready` (Making It Sequential)   
 * **The Problem (Long Combinational `ready`):** In a basic valid-ready pipeline, `ready` propagates backward combinationally across multiple stages inside a single clock cycle, accumulating large cell and wire delays that create a critical timing bottleneck.
 * **The Fix (Sequential `ready`):** By inserting a flip-flop (`FF`) on the `ready` path, we pipeline `ready` and convert it into a sequential signal. This breaks the long combinational chain into shorter, clock-bounded segments, eliminating accumulated cell delays and improving maximum clock frequency ($F_{\max}$).
 
