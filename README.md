@@ -9,7 +9,7 @@
 
 <img width="636" height="207" alt="image" src="https://github.com/user-attachments/assets/4d352a0f-d606-45a2-a8ee-6f92362f6c88" />
 
-# Why a Combinational `ready` Signal Is a Bottleneck   
+# Why a Combinational `ready` Signal Is a Bottleneck      
 
 ## Question
 Why is a combinational `ready` signal a bottleneck?
