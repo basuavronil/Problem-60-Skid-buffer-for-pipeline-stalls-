@@ -12,7 +12,7 @@
 
 ---
 
-## #2. Two Golden Rules: Combinational vs. Sequential in Verilog
+## 2. Two Golden Rules: Combinational vs. Sequential in Verilog
 
 ### Rule 1: `assign` with Direct Input on RHS $\rightarrow$ **Combinational**
 * When the `LHS` of a continuous `assign` statement depends directly on any **module input port** (or a wire driven combinationally from an input port), the path from that input to the `LHS` is **combinational**.
@@ -26,7 +26,7 @@
 
 ---
 
-## #3. Forward `valid` Path (FF-to-FF in Both)
+## 3. Forward `valid` Path (FF-to-FF in Both)
 
 ```text
 [Upstream FF] ──► (s_valid / in_valid) ──► [valid_reg / main_valid FF] ──► (m_valid / out_valid) ──► [Downstream FF]
@@ -39,7 +39,7 @@
 
 ---
 
-## #4. Backward `ready` Bottleneck (Forward Slice Issue)
+## 4. Backward `ready` Bottleneck (Forward Slice Issue)
 
 ```text
 [Upstream Master] ---> (s_valid / s_data) ---> [Flop] ---> (m_valid / m_data) ---> [Downstream Slave]
@@ -51,7 +51,7 @@
 
 ---
 
-## #5. Why Any Logic Gate (`|`, `&`, `~`) in `assign` Is Combinational
+## 5. Why Any Logic Gate (`|`, `&`, `~`) in `assign` Is Combinational
 
 * **`assign s_ready = m_ready | (~valid_reg);`** $\rightarrow$ **Combinational** (`m_ready` ripples through `|` in the same cycle).
 * **`assign s_ready = m_ready & (~valid_reg);`** $\rightarrow$ **Still combinational** (`m_ready` still on RHS) **+ cuts throughput in half** (adds bubble cycles when `valid_reg == 1`).
@@ -59,7 +59,7 @@
 
 ---
 
-## #6. Forward Register Slice RTL
+## 6. Forward Register Slice RTL
 
 ```verilog
 module axi_handshake_reg (
@@ -93,7 +93,7 @@ endmodule
 
 ---
 
-## #7. How the Skid Buffer Solves It
+## 7. How the Skid Buffer Solves It
 
 * **Registers `s_ready` (`~skid_valid`):** Creates a true FF-to-FF boundary in the backward direction.
 * **Adds `skid_reg`:** Catches the 1 in-flight beat during the 1-cycle stall reaction window.
@@ -151,7 +151,7 @@ endmodule
 
 ---
 
-## #8. Quick Summary Table
+## 8. Quick Summary Table
 
 | Scenario / Signal | Forward Register Slice (Pipeline) | Skid Buffer |
 | :--- | :--- | :--- |
