@@ -65,7 +65,7 @@ You *can* use a 2-deep FIFO in some designs, and sometimes people do—but a ski
 
 #### 1. Extra Latency & Bubble Cycles
 * **Standard 2-deep FIFO:** Typically registers writes on one clock edge and presents read data either on the next cycle (registered output) or combinationally from the read pointer/mux. If you want registered outputs and clean empty/full flags without combinational `ready` loops, transitions between empty, 1-entry, and 2-entry states can easily introduce 1-cycle latency or stall bubbles when switching between pass-through and buffered operation.
-* **Skid buffer:** Keeps a simple **1-beat bypass/main path** plus **1 skid register**, specifically tuned so normal flow has zero extra staging delay while a 1-cycle registered `ready` lag is absorbed cleanly.
+* **Skid buffer:** Keeps a simple **1-beat bypass/main path** plus **1 skid register**, specifically tuned so normal flow has zero extra staging delay while a 1-cycle registered `ready` lag is absorbed cleanly.  
 
 #### 2. More State & Pointer / Flag Logic Than Needed
 * **2-deep FIFO:** Needs read/write pointers (or a 2-bit shift/occupancy tracker), empty/full/almost-full decode logic, and careful handling of simultaneous push + pop when full (`count == 2`).
