@@ -9,7 +9,7 @@
 * **Backpressure Scenario (`s_ready` / `in_ready`) — Only Skid Buffer is Sequential:**
   * **Forward Register Slice (Pipeline):** **Combinational** $\rightarrow$ `assign s_ready = m_ready | (~valid_reg);`   
   * **Skid Buffer:** **Sequential** $\rightarrow$ `assign s_ready = ~skid_valid;`
-
+   
 ---
 
 ## 2. Two Golden Rules: Combinational vs. Sequential in Verilog
