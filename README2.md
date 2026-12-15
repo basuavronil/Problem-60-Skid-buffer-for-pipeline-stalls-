@@ -1,4 +1,4 @@
-# AXI / Valid-Ready Handshake Timing: Forward Register Slice vs. Skid Buffer
+# AXI / Valid-Ready Handshake Timing: Forward Register Slice vs. Skid Buffer   
     
 ## 1. Forward vs. Backpressure Control Signals         
        
