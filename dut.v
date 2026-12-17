@@ -12,7 +12,7 @@ module skid_buffer (
     output wire       out_valid,
     input  wire       out_ready  
 );     
-
+ 
     // Internal Data Registers 
     reg [7:0] main_reg, skid_reg;
     reg       main_valid, skid_valid;
